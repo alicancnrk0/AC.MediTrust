@@ -1,0 +1,41 @@
+﻿@model Faq
+
+<div class="row mb-6 gy-6">
+    <div class="col-xl">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Soru Düzenle</h5>
+            </div>
+            <div class="card-body">
+
+                <form asp-action="Edit" enctype="multipart/form-data" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    @Html.Hidden("Id", Model.Id)
+                    @Html.Hidden("PageId", Model.PageId)
+
+
+                    <div class="mb-6">
+                        <label asp-for="Question" class="form-label"></label>
+                        <input asp-for="Question" class="form-control" type="text" />
+                        <span asp-validation-for="Question" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="Answer" class="form-label"></label>
+                        <input asp-for="Answer" class="form-control" type="text" />
+                        <span asp-validation-for="Answer" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <button class="btn btn-success" type="submit">Kaydet</button>
+                        <button class="btn btn-secondary" style="float:right" asp-action="Index">Geri</button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
