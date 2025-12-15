@@ -1,12 +1,13 @@
 ﻿using AC.MediTrust.Models;
 using AC.MediTrust.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
     public class ContactPagesController : Controller
     {
         private readonly MediTrustDbContext _context;
@@ -20,7 +21,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
         {
             var model = await _context.ContactPages.AsNoTracking().FirstOrDefaultAsync();
 
-            if (model == null) 
+            if (model == null)
             {
                 await _context.ContactPages.AddAsync(new ContactPage
                 {
@@ -50,7 +51,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(model); 
+            return View(model);
         }
 
 

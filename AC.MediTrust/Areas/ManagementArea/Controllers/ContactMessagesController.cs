@@ -1,12 +1,12 @@
 ﻿using AC.MediTrust.Models;
-using AC.MediTrust.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
     public class ContactMessagesController : Controller
     {
         private readonly MediTrustDbContext _context;
@@ -18,7 +18,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _context.ContactMessages.AsNoTracking().Where(x=> x.IsReaded==false).ToListAsync());
+            return View(await _context.ContactMessages.AsNoTracking().Where(x => x.IsReaded == false).ToListAsync());
         }
 
         public async Task<IActionResult> Readed()
@@ -28,9 +28,9 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
 
         public async Task<IActionResult> Detail(Guid id)
         {
-            var model = await _context.ContactMessages.AsNoTracking().FirstOrDefaultAsync(x=> x.Id == id);
+            var model = await _context.ContactMessages.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
 
-            if(model == null)
+            if (model == null)
                 return RedirectToAction(nameof(Index));
             return View(model);
         }
@@ -46,7 +46,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
             model.IsReaded = true;
             _context.ContactMessages.Update(model);
             await _context.SaveChangesAsync();
-            return Json(new {message = "Veri okundu", status = true});
+            return Json(new { message = "Veri okundu", status = true });
         }
 
     }

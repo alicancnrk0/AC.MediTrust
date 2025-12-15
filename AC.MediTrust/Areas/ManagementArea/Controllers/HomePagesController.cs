@@ -1,13 +1,14 @@
 ﻿using AC.MediTrust.Models;
 using AC.MediTrust.Models.Entities;
 using AC.MediTrust.Utils;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
     public class HomePagesController : Controller
     {
         private readonly MediTrustDbContext _context;
@@ -46,10 +47,10 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (bannerImg == null) 
+                if (bannerImg == null)
                 {
-                    if(!string.IsNullOrWhiteSpace(model.BannerImageUrl))
-                      await FileUploader.DeleteAsync(_env, model.BannerImageUrl);
+                    if (!string.IsNullOrWhiteSpace(model.BannerImageUrl))
+                        await FileUploader.DeleteAsync(_env, model.BannerImageUrl);
 
                     model.BannerImageUrl = await FileUploader.UploadAsync(_env, bannerImg);
                 }

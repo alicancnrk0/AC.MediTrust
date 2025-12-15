@@ -1,12 +1,13 @@
 ﻿using AC.MediTrust.Models;
 using AC.MediTrust.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
     public class CAItemsController : Controller
     {
         private readonly MediTrustDbContext _context;
@@ -29,7 +30,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CAItem model)
         {
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
                 model.Id = Guid.NewGuid();
                 if (!_context.HomePages.Any())
@@ -37,7 +38,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
                 model.PageId = _context.HomePages.FirstOrDefault()!.Id;
                 await _context.CAItems.AddAsync(model);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index)); 
+                return RedirectToAction(nameof(Index));
             }
             return View(model);
         }
@@ -69,11 +70,11 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
         {
             var model = await _context.CAItems.FindAsync(id);
 
-            if(model == null)
-                return Json(new { message ="Veri Bulunamadı", status = false});
+            if (model == null)
+                return Json(new { message = "Veri Bulunamadı", status = false });
             _context.CAItems.Remove(model);
             await _context.SaveChangesAsync();
-            return Json(new { message = "Veri Silindi", status= true});
+            return Json(new { message = "Veri Silindi", status = true });
         }
 
     }

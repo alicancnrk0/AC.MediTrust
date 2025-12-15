@@ -1,11 +1,13 @@
 ﻿using AC.MediTrust.Models;
 using AC.MediTrust.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
     public class AppointmentsController : Controller
     {
         private readonly MediTrustDbContext _context;
@@ -21,16 +23,16 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
             var model = await _context
                 .Appointments.FirstOrDefaultAsync();
 
-            if (model == null) 
+            if (model == null)
             {
                 await _context
                     .Appointments
                     .AddAsync(new Appointment
                     {
-                    Id = Guid.NewGuid(),
+                        Id = Guid.NewGuid(),
                     });
-               await _context.SaveChangesAsync();
-               model = await _context.Appointments.FirstOrDefaultAsync();
+                await _context.SaveChangesAsync();
+                model = await _context.Appointments.FirstOrDefaultAsync();
             }
 
             return View(model);
@@ -50,7 +52,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Appointment model)
         {
-            if (ModelState.IsValid) 
+            if (ModelState.IsValid)
             {
                 _context.Entry(model).State = EntityState.Modified;
                 await _context.SaveChangesAsync();

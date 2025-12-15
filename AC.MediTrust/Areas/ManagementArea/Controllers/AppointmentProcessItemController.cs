@@ -1,12 +1,13 @@
 ﻿using AC.MediTrust.Models;
 using AC.MediTrust.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
     public class AppointmentProcessItemController : Controller
     {
         private readonly MediTrustDbContext _context;
@@ -41,7 +42,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
                 model.PageId = _context.Appointments.FirstOrDefault()!.Id;
 
                 await _context.AppointmentProcessItems.AddAsync(model);
-                await _context.SaveChangesAsync();  
+                await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
             return View(model);
@@ -75,11 +76,11 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
         [HttpPost]
         public async Task<IActionResult> Delete(Guid id, string hello)
         {
-            var model = await _context.AppointmentProcessItems.FindAsync(id); 
-            
-            if(model == null)
+            var model = await _context.AppointmentProcessItems.FindAsync(id);
+
+            if (model == null)
             {
-                return Json(new {message ="Veri bulunamadı!", status = false });
+                return Json(new { message = "Veri bulunamadı!", status = false });
             }
             _context.AppointmentProcessItems.Remove(model);
             await _context.SaveChangesAsync();

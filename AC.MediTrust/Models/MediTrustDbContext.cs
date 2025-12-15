@@ -34,6 +34,7 @@ namespace AC.MediTrust.Models
         public DbSet<Testimonial> Testimonials { get; set; }
         public DbSet<EmergencyItem> EmergencyItems { get; set; }
         public DbSet<EmergencyQAItem> EmergencyQAItems { get; set; }
+        public DbSet<User> Users { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

@@ -1,6 +1,7 @@
 ﻿using AC.MediTrust.Models;
 using AC.MediTrust.Models.Entities;
 using AC.MediTrust.Utils;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -8,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
     public class GalleryImagesController : Controller
     {
         private readonly MediTrustDbContext _context;

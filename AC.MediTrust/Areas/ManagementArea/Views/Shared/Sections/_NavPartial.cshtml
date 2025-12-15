@@ -18,6 +18,11 @@
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
                     <li>
+                        @{
+                            string? username = User.FindFirst("Username")?.Value;
+                            string? email = User.FindFirst("Email")?.Value;
+                            string? name = User.FindFirst("Name")?.Value;
+                        }
                         <a class="dropdown-item" href="#">
                             <div class="d-flex">
                                 <div class="flex-shrink-0 me-3">
@@ -26,14 +31,23 @@
                                     </div>
                                 </div>
                                 <div class="flex-grow-1">
-                                        <h6 class="mb-0">John Doe</h6>
-                                        <small class="text-body-secondary">Admin</small>
+                                    @if (User.Identity.IsAuthenticated)
+                                    {
+                                        <h6 class="mb-0">@(name) (@(username))</h6>
+                                        <small class="text-body-secondary">@email</small>
+                                    }
                                 </div>
                             </div>
                         </a>
                     </li>
                     <li>
                         <div class="dropdown-divider my-1"></div>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" asp-controller="Auth" asp-action="Logout">
+                            <i class="icon-base bx bx-power-off icon-md me-3"></i>
+                            <span>Çıkış Yap</span>
+                        </a>
                     </li>
                 </ul>
             </li>

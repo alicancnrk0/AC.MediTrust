@@ -23,9 +23,9 @@ namespace AC.MediTrust
                 {
                     opt.ExpireTimeSpan = TimeSpan.FromMinutes(20);
                     opt.SlidingExpiration = true;
-                    opt.AccessDeniedPath = "";
-                    opt.LogoutPath = "";
-                    opt.LoginPath = "";
+                    opt.AccessDeniedPath = "/ManagementArea/Auth/Logout";
+                    opt.LogoutPath = "/ManagementArea/Auth/Logout";
+                    opt.LoginPath = "/ManagementArea/Auth/Login";
                 });
 
             var app = builder.Build();

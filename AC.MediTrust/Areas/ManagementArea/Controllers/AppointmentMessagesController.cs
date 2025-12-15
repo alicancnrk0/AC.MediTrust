@@ -1,11 +1,13 @@
 ﻿using AC.MediTrust.Models;
-using AC.MediTrust.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
+
     public class AppointmentMessagesController : Controller
     {
         private readonly MediTrustDbContext _context;
@@ -17,7 +19,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
 
         public async Task<IActionResult> Index()
         {
-            
+
 
             return View(await _context.AppointmenMessages.ToListAsync());
         }
@@ -25,7 +27,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
         public async Task<IActionResult> Detail(Guid id)
         {
             var model = await _context.AppointmenMessages.FindAsync(id);
-            
+
             if (model == null)
                 return RedirectToAction(nameof(Index));
 
@@ -52,6 +54,6 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
 
             return Json(new { message = "Veri Silindi!", status = true });
         }
-    
+
     }
 }

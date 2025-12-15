@@ -1,13 +1,14 @@
 ﻿using AC.MediTrust.Models;
 using AC.MediTrust.Models.Entities;
 using AC.MediTrust.Utils;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
     public class AboutPagesController : Controller
     {
         private readonly MediTrustDbContext _context;
@@ -22,7 +23,8 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
         {
             var model = await _context.AboutPages.FirstOrDefaultAsync();
 
-            if (model == null) {
+            if (model == null)
+            {
                 await _context.AboutPages.AddAsync(new AboutPage
                 {
                     Id = Guid.NewGuid(),
@@ -44,7 +46,7 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
         {
             if (ModelState.IsValid)
             {
-                if(mainImg != null)
+                if (mainImg != null)
                 {
                     if (!string.IsNullOrEmpty(model.MainImageUrl))
                         await FileUploader.DeleteAsync(_env, model.MainImageUrl);

@@ -1059,6 +1059,29 @@ namespace AC.MediTrust.Migrations
                     b.ToTable("Testimonials");
                 });
 
+            modelBuilder.Entity("AC.MediTrust.Models.Entities.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("AC.MediTrust.Models.Entities.AppointmentProcessItem", b =>
                 {
                     b.HasOne("AC.MediTrust.Models.Entities.Appointment", "Appointment")

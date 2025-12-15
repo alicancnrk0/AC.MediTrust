@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Authentication;
+﻿using AC.MediTrust.Models;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
@@ -10,19 +12,34 @@ namespace AC.MediTrust.Areas.ManagementArea.Controllers
     [AllowAnonymous]
     public class AuthController : Controller
     {
+        private readonly MediTrustDbContext _context;
+
+        public AuthController(MediTrustDbContext context)
+        {
+            _context = context;
+        }
+
         public IActionResult Login()
         {
             return View();
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(string username, string password)
         {
-            if (username == "admin" && password == "1234")
+            var user = await _context.
+                Users
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.UserName == username && x.Password == password);
+
+            if (user != null)
             {
                 var claim = new List<Claim>()
                 {
-                    new Claim("Email", "test@test.com"),
+                    new Claim("Email", user.Email),
                     new Claim("Username", username),
+                    new Claim("Name", user.Name),
                 };
 
                 var identity = new ClaimsIdentity(claim, CookieAuthenticationDefaults.AuthenticationScheme);

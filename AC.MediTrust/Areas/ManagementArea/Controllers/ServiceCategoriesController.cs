@@ -1,11 +1,13 @@
 ﻿using AC.MediTrust.Models;
 using AC.MediTrust.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace AC.MediTrust.Areas.ManagementArea.Controllers
 {
     [Area("ManagementArea")]
+    [Authorize]
     public class ServiceCategoriesController : Controller
     {
         private readonly MediTrustDbContext _context;
